@@ -34,7 +34,14 @@ if(N73_PLUGIN)
         list(APPEND N73_FORMATS AU)
     endif()
 
-    juce_add_plugin(OniriqueN73
+    # AAX (Pro Tools) : seulement si on le demande (cmake -DONIRIQUE_AAX=ON), avec le SDK AAX embarqué par JUCE.
+# Pro Tools n'ouvre le .aaxplugin qu'une fois signé avec les outils PACE.
+option(ONIRIQUE_AAX "Compiler aussi le format AAX" OFF)
+if(ONIRIQUE_AAX)
+    list(APPEND N73_FORMATS AAX)
+endif()
+
+juce_add_plugin(OniriqueN73
         COMPANY_NAME                Onirique
         PLUGIN_MANUFACTURER_CODE    Onir
         PLUGIN_CODE                 On73
